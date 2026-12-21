@@ -1,0 +1,440 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Minecraft Characters</title>
+
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <!-- Bootstrap Icons -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet">
+
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="style.css">
+    <!-- google font link -->
+       <link
+        href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Poppins:wght@400;600;700;800&display=swap"
+        rel="stylesheet"
+    >
+</head>
+<style>
+
+body {
+    background-color: #101619;
+    color: white;
+    font-family: Arial, sans-serif;
+}
+
+/* Navbar */
+    .nav{
+        width: 100%;
+        height: 60px;
+        background: rgba(10, 15, 10, .95);
+    }
+    .logo{
+        width: 50px;
+        height: 40px;
+        margin-top: 10px;
+        margin-left: 20px;
+        border-radius: 10px;
+    }
+    .logo:hover{
+        transform: scale(1.2);
+        transition: 0.1s;
+    }
+    .minetag{
+        margin-top: 26px;
+        margin-left: 20px;
+        font-size: 20px;
+        font-family: 'Press Start 2P', cursive;
+    }
+    .li1{
+        justify-content: center;
+        align-items: baseline;
+        margin-left: 60px;
+        color: white;
+        text-decoration: none;
+        font-weight: 500;
+        transition: color 0.3s ease;
+        position: relative;
+    }
+    .li1:hover {
+        color: Green;
+        }
+
+    .li1::after{
+        content: '';
+        position: absolute;
+        width: 0;
+        height: 2px;
+        bottom: -5px;
+        left: 0;
+        background-color: green;
+        transition: width 0.3s ease;
+        }
+    .li1:hover::after {
+        width: 100%;
+        }  
+    .btn-outline-light:hover {
+        color: white;
+        background-color: green;
+        border-color: white;
+    } 
+    /* Hero */
+    .hero {
+        background: linear-gradient(
+            rgba(0,0,0,0.7),
+            rgba(0,0,0,0.6)
+        ),
+        url("06_forest_biome_no_text.jpg");
+    
+        background-size: cover;
+        background-position: center;
+        padding: 100px 0;
+    }
+    
+    .hero-content {
+        max-width: 650px;
+    }
+    
+    .hero h1 {
+        font-size: 55px;
+        font-weight: bold;
+        margin: 15px 0;
+    }
+    
+    .hero p {
+        font-size: 18px;
+        color: #ddd;
+        line-height: 1.7;
+    }
+    
+    /* Section */
+    .section-title {
+        font-weight: bold;
+        border-left: 5px solid #39e83e;
+        padding-left: 15px;
+    }
+    
+    /* Filter Buttons */
+    .filter-buttons .btn {
+        background: #1b252a;
+        color: white;
+        border: 1px solid #39454b;
+        border-radius: 25px;
+        margin: 4px;
+        padding: 9px 22px;
+    }
+    
+    .filter-buttons .btn:hover,
+    .filter-buttons .btn.active {
+        background: #39e83e;
+        color: black;
+    }
+    
+    /* Cards */
+    .card {
+        height: 100%;
+        background: #1b252a;
+        color: white;
+        border: 1px solid #303c42;
+        border-radius: 12px;
+        overflow: hidden;
+        transition: 0.3s;
+    }
+    
+    .card:hover {
+        transform: translateY(-7px);
+        border-color: #39e83e;
+        box-shadow: 0 5px 20px #39e83325;
+    }
+    
+    .card-img-top {
+        height: 190px;
+        object-fit: contain;
+        background: #263238;
+        padding: 15px;
+    }
+    
+    .card-body {
+        padding: 20px;
+    }
+    
+    .card-body p {
+        color: #bdc8cd;
+        font-size: 14px;
+        min-height: 45px;
+    }
+    
+    /* Modal */
+    .modal-content {
+        background: #1b252a;
+        color: white;
+        border: 1px solid #39e83e;
+    }
+    
+    .modal-header,
+    .modal-footer {
+        border-color: #39454b;
+    }
+    
+    .btn-close {
+        filter: invert(1);
+    }
+    
+    /* Footer */
+    footer {
+        background: #111719;
+        border-top: 1px solid #293438;
+        color: #aaa;
+        margin-top: 50px;
+    }
+    
+    footer h5 {
+        color: white;
+    }
+</style>
+<body>
+
+<!-- Navbar -->
+<div class="body">
+        <div class="nav">
+            <img src="grass.png" alt="logo" class="logo">
+            <h1 class="minetag">MINECRAFT</h1>
+           <button 
+           class="btn btn-outline-light" 
+           style="margin-left: 1264px; margin-top: -3.5%; width: 90px;height: 40px;"
+           ><a style="text-decoration: none; color: white;" href="#login" id="login">Login</a></button>
+           <button 
+           class="btn btn-outline-light" style="margin-left: 1156px; margin-top: -3.5%; width: 90px;height: 40px;"
+           ><a style="text-decoration: none; color: white;" href="#signup" id="signup">Sign Up</a></button>
+
+            <ul class="list-unstyled d-flex gap-4 " 
+            style="margin-top: -30px;margin-left: 320px;">
+         <li class="li1">
+            <a class="text-decoration-none text-light" href="mincraft.html">
+                <i class="bi bi-house"></i>Home</a>
+            </li>
+         <li class="li1">
+            <a class="text-decoration-none text-light" href="Gameplay1.html">
+            <i class="bi bi-controller"></i>Gameplay</a>
+        </li>
+         <li class="li1">
+            <a class="text-decoration-none text-light" href="character-page.html">
+            <i class="bi bi-people"></i>Characters</a>
+        </li>
+         <li class="li1">
+            <a class="text-decoration-none text-light" href="update-page.html">
+                <i class="bi bi-cloud-download">
+                </i>Updates</a>
+            </li>
+        </ul>
+        </div>
+
+<!-- Hero Section -->
+<section class="hero">
+    <div class="container">
+        <div class="hero-content">
+            <h5 class="text-success fw-bold">MEET THE CHARACTERS</h5>
+
+            <h1>Minecraft Characters</h1>
+
+            <p>
+                Discover amazing Minecraft characters and learn
+                about their roles, abilities and skills.
+            </p>
+
+            <a href="#characters" class="btn btn-success">
+                Explore Characters
+                <i class="bi bi-arrow-right"></i>
+            </a>
+        </div>
+    </div>
+</section>
+
+<!-- Characters Section -->
+<section class="container my-5" id="characters">
+
+    <h2 class="section-title mb-4">Explore Characters</h2>
+
+    <!-- Filter Buttons -->
+    <div class="filter-buttons mb-4">
+        <button class="btn active" onclick="filterCards('all', this)">All</button>
+        <button class="btn" onclick="filterCards('player', this)">Players</button>
+        <button class="btn" onclick="filterCards('mob', this)">Mobs</button>
+        <button class="btn" onclick="filterCards('villager', this)">Villagers</button>
+        <button class="btn" onclick="filterCards('animal', this)">Animals</button>
+    </div>
+
+    <!-- Character Cards -->
+    <div class="row g-4" id="characterList">
+
+        <!-- Steve -->
+        <div class="col-lg-3 col-md-6 character-card" data-category="player">
+            <div class="card">
+                <img  class="background-size: cover;" src="character stve.jpg" class="card-img-top" alt="Steve">
+                <div class="card-body">
+                    <h5>Steve</h5>
+                    <span class="badge bg-primary">Player</span>
+                    <p>The default player character who builds and explores.</p>
+                    <button class="btn btn-outline-success"
+                    onclick="showInfo('Steve','Steve is a default Minecraft player. He can explore, collect resources, craft tools and build structures.')">
+                        Learn More <i class="bi bi-arrow-right"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Alex -->
+        <div class="col-lg-3 col-md-6 character-card" data-category="player">
+            <div class="card">
+                <img class="background-size: cover;" src="character alex.jpg" class="card-img-top" alt="Alex">
+                <div class="card-body">
+                    <h5>Alex</h5>
+                    <span class="badge bg-primary">Player</span>
+                    <p>A Minecraft player who explores and survives.</p>
+                    <button class="btn btn-outline-success"
+                    onclick="showInfo('Alex','Alex is another default player character. She can explore worlds, build houses and collect resources.')">
+                        Learn More <i class="bi bi-arrow-right"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Creeper -->
+        <div class="col-lg-3 col-md-6 character-card" data-category="mob">
+            <div class="card">
+                <img class="background-size: cover;" src="creeper.jpg" class="card-img-top" alt="Creeper">
+                <div class="card-body">
+                    <h5>Creeper</h5>
+                    <span class="badge bg-success">Mob</span>
+                    <p>A hostile mob famous for its explosive behavior.</p>
+                    <button class="btn btn-outline-success"
+                    onclick="showInfo('Creeper','The Creeper is a hostile Minecraft mob. It approaches players and explodes nearby.')">
+                        Learn More <i class="bi bi-arrow-right"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Zombie -->
+        <div class="col-lg-3 col-md-6 character-card" data-category="mob">
+            <div class="card">
+                <img class="background-size: cover;" src="character zombie.jpg" class="card-img-top" alt="Zombie">
+                <div class="card-body">
+                    <h5>Zombie</h5>
+                    <span class="badge bg-success">Mob</span>
+                    <p>An undead enemy that appears in dark places.</p>
+                    <button class="btn btn-outline-success"
+                    onclick="showInfo('Zombie','Zombies are hostile undead mobs that attack players and villagers.')">
+                        Learn More <i class="bi bi-arrow-right"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Villager -->
+        <div class="col-lg-3 col-md-6 character-card" data-category="villager">
+            <div class="card">
+                <img class="background-size: cover;" src="character villager.jpg" class="card-img-top" alt="Villager">
+                <div class="card-body">
+                    <h5>Villager</h5>
+                    <span class="badge bg-warning text-dark">Villager</span>
+                    <p>A peaceful character who trades useful items.</p>
+                    <button class="btn btn-outline-success"
+                    onclick="showInfo('Villager','Villagers live in villages and trade useful resources with players.')">
+                        Learn More <i class="bi bi-arrow-right"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Enderman -->
+        <div class="col-lg-3 col-md-6 character-card" data-category="mob">
+            <div class="card">
+                <img class="background-size: cover;" src="Enderman.jpg" class="card-img-top" alt="Enderman">
+                <div class="card-body">
+                    <h5>Enderman</h5>
+                    <span class="badge bg-success">Mob</span>
+                    <p>A mysterious creature that can teleport.</p>
+                    <button class="btn btn-outline-success"
+                    onclick="showInfo('Enderman','Endermen are tall creatures that teleport and can pick up certain blocks.')">
+                        Learn More <i class="bi bi-arrow-right"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Wolf -->
+        <div class="col-lg-3 col-md-6 character-card" data-category="animal">
+            <div class="card">
+                <img class="background-size: cover;" src="character wolf.jpg" class="card-img-top" alt="Wolf">
+                <div class="card-body">
+                    <h5>Wolf</h5>
+                    <span class="badge bg-info text-dark">Animal</span>
+                    <p>A friendly animal that can become a companion.</p>
+                    <button class="btn btn-outline-success"
+                    onclick="showInfo('Wolf','Wolves are animals that players can tame. Tamed wolves become loyal companions.')">
+                        Learn More <i class="bi bi-arrow-right"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Panda -->
+        <div class="col-lg-3 col-md-6 character-card" data-category="animal">
+            <div class="card">
+                <img class="background-size: cover;" src="character pandA.jpg" class="card-img-top" alt="Panda">
+                <div class="card-body">
+                    <h5>Panda</h5>
+                    <span class="badge bg-info text-dark">Animal</span>
+                    <p>A peaceful animal found in bamboo jungles.</p>
+                    <button class="btn btn-outline-success"
+                    onclick="showInfo('Panda','Pandas are peaceful animals found in bamboo jungle biomes. They eat bamboo.')">
+                        Learn More <i class="bi bi-arrow-right"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+    </div>
+</section>
+
+<!-- Character Information Modal -->
+<div class="modal fade" id="infoModal" tabindex="-1">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content">
+
+            <div class="modal-header">
+                <h5 class="modal-title" id="modalTitle">Character Name</h5>
+                <button class="btn-close" data-bs-dismiss="modal"></button>
+            </div>
+
+            <div class="modal-body" id="modalDescription">
+                Character information goes here.
+            </div>
+
+            <div class="modal-footer">
+                <button class="btn btn-success" data-bs-dismiss="modal">
+                    Close
+                </button>
+            </div>
+
+        </div>
+    </div>
+</div>
+
+<!-- Footer -->
+<footer class="text-center py-4">
+    <h5><i class="bi bi-box-fill text-success"></i> MINECRAFT</h5>
+    <p>© 2026 Minecraft Website. All Rights Reserved.</p>
+</footer>
+
+<!-- Bootstrap JS CDN -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+</body>
+</html>
