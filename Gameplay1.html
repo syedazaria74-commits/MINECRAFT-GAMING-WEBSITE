@@ -1,0 +1,761 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Minecraft Gameplay</title>
+
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <!-- Bootstrap Icons -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet">
+
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="gameplay.css">
+    <!-- google font link -->
+       <link
+        href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Poppins:wght@400;600;700;800&display=swap"
+        rel="stylesheet"
+    >
+</head>
+<style>
+
+/* General */
+body {
+    background-color: #101619;
+    color: white;
+    font-family: Arial, sans-serif;
+}
+
+  .nav{
+        width: 100%;
+        height: 60px;
+        background: rgba(10, 15, 10, .95);
+    }
+    .logo{
+        width: 50px;
+        height: 40px;
+        margin-top: 10px;
+        margin-left: 20px;
+        border-radius: 10px;
+    }
+    .logo:hover{
+        transform: scale(1.2);
+        transition: 0.1s;
+    }
+    .minetag{
+        margin-top: 26px;
+        margin-left: 20px;
+        font-size: 20px;
+        font-family: 'Press Start 2P', cursive;
+    }
+    .li1{
+        justify-content: center;
+        align-items: baseline;
+        margin-left: 60px;
+        color: white;
+        text-decoration: none;
+        font-weight: 500;
+        transition: color 0.3s ease;
+        position: relative;
+    }
+    .li1:hover {
+        color: Green;
+        }
+
+    .li1::after{
+        content: '';
+        position: absolute;
+        width: 0;
+        height: 2px;
+        bottom: -5px;
+        left: 0;
+        background-color: green;
+        transition: width 0.3s ease;
+        }
+    .li1:hover::after {
+        width: 100%;
+        }  
+    .btn-outline-light:hover {
+        color: white;
+        background-color: green;
+        border-color: white;
+    } 
+
+    /* Hero */
+    .gameplay-hero {
+        background:
+        linear-gradient(rgba(0,0,0,0.7), rgba(0,0,0,0.5)),
+        url("gameplayherosec.jpeg");
+    
+        background-size: cover;
+        background-position: center;
+        padding: 110px 0;
+    }
+    
+    .hero-content {
+        max-width: 650px;
+    }
+    
+    .hero-content h1 {
+        font-size: 55px;
+        font-weight: bold;
+        margin: 15px 0;
+    }
+    
+    .hero-content p {
+        color: #ddd;
+        font-size: 18px;
+        line-height: 1.7;
+        margin-bottom: 25px;
+    }
+    
+    /* Section Title */
+    .section-title {
+        font-weight: bold;
+        border-left: 5px solid #39e83e;
+        padding-left: 15px;
+    }
+    
+    /* Game Cards */
+    .game-card {
+        background: #1b252a;
+        border: 1px solid #303c42;
+        border-radius: 12px;
+        height: 100%;
+        overflow: hidden;
+        transition: 0.3s;
+    }
+    
+    .game-card:hover {
+        transform: translateY(-7px);
+        border-color: #39e83e;
+        box-shadow: 0 5px 20px #39e83325;
+    }
+    
+    .game-card img {
+        width: 100%;
+        height: 180px;
+        object-fit: cover;
+    }
+    
+    .game-card .card-body {
+        padding: 20px;
+    }
+    
+    .game-card h4 {
+        margin-top: 12px;
+        font-weight: bold;
+    }
+    
+    .game-card p {
+        color: #bdc8cd;
+        font-size: 14px;
+        min-height: 65px;
+        line-height: 1.6;
+    }
+    
+    /* Features */
+    .features-section {
+        background-color: #172126;
+    }
+    
+    .feature-box {
+        background: #202c32;
+        border: 1px solid #303c42;
+        border-radius: 10px;
+        padding: 30px 20px;
+        height: 100%;
+        transition: 0.3s;
+    }
+    
+    .feature-box:hover {
+        border-color: #39e83e;
+        transform: translateY(-5px);
+    }
+    
+    .feature-box i {
+        color: #39e83e;
+        font-size: 35px;
+        margin-bottom: 15px;
+        display: block;
+    }
+    
+    .feature-box h4 {
+        font-size: 20px;
+        margin-bottom: 12px;
+    }
+    
+    .feature-box p {
+        color: #bdc8cd;
+        line-height: 1.6;
+    }
+    
+    /* Tips */
+    .tip {
+        background: #1b252a;
+        padding: 13px;
+        margin-bottom: 12px;
+        border-radius: 8px;
+    }
+    
+    .tip i {
+        color: #39e83e;
+        margin-right: 10px;
+    }
+    
+    /* Join Section */
+    .join-section {
+        background: #192a20;
+    }
+    
+    .join-section h2 {
+        font-size: 35px;
+        font-weight: bold;
+    }
+    
+    .join-section p {
+        color: #ccc;
+        margin: 15px 0 25px;
+    }
+    
+    /* Modal */
+    .modal-content {
+        background: #1b252a;
+        color: white;
+        border: 1px solid #39e83e;
+    }
+    
+    .modal-header,
+    .modal-footer {
+        border-color: #39454b;
+    }
+    
+    .btn-close {
+        filter: invert(1);
+    }
+    
+/* booter */
+footer {
+    background: #111719;
+    border-top: 1px solid #293438;
+    color: #aaa;
+}
+
+footer h5 {
+    color: white;
+}
+
+.social-icons i {
+    font-size: 20px;
+    margin: 8px;
+    cursor: pointer;
+    color: #39e83e;
+}
+</style>
+<body>
+<div class="nav">
+            <img src="grass.png" alt="logo" class="logo">
+            <h1 class="minetag">MINECRAFT</h1>
+           <button 
+           class="btn btn-outline-light" 
+           style="margin-left: 1264px; margin-top: -3.5%; width: 90px;height: 40px;"
+           ><a style="text-decoration: none; color: white;" href="#login" id="login">Login</a></button>
+           <button 
+           class="btn btn-outline-light" style="margin-left: 1156px; margin-top: -3.5%; width: 90px;height: 40px;"
+           ><a style="text-decoration: none; color: white;" href="#signup" id="signup">Sign Up</a></button>
+
+            <ul class="list-unstyled d-flex gap-4 " 
+            style="margin-top: -30px;margin-left: 320px;">
+         <li class="li1">
+            <a class="text-decoration-none text-light" href="mincraft.html">
+                <i class="bi bi-house"></i>Home</a>
+            </li>
+         <li class="li1">
+            <a class="text-decoration-none text-light" href="gameplay1.html">
+            <i class="bi bi-controller"></i>Gameplay</a>
+        </li>
+         <li class="li1">
+            <a class="text-decoration-none text-light" href="character-page.html">
+            <i class="bi bi-people"></i>Characters</a>
+        </li>
+         <li class="li1">
+            <a class="text-decoration-none text-light" href="update-page.html">
+                <i class="bi bi-cloud-download">
+                </i>Updates</a>
+            </li>
+        </ul>
+        </div>
+
+<!-- Hero Section -->
+<section class="gameplay-hero">
+
+    <div class="container">
+        <div class="hero-content">
+
+            <h5 class="text-success fw-bold">
+                <i class="bi bi-controller"></i>
+                EXPLORE THE WORLD
+            </h5>
+
+            <h1>Minecraft Gameplay</h1>
+
+            <p>
+                Build your own world, explore amazing places,
+                survive dangerous adventures and create
+                anything you can imagine.
+            </p>
+
+            <a href="#game-modes" class="btn btn-success">
+                Start Exploring
+                <i class="bi bi-arrow-right"></i>
+            </a>
+
+        </div>
+    </div>
+
+</section>
+
+<!-- Game Modes -->
+<section class="container my-5" id="game-modes">
+
+    <div class="text-center mb-5">
+
+        <h2 class="section-title">Choose Your Game Mode</h2>
+
+        <p class="text-secondary">
+            Every mode offers a different Minecraft experience.
+        </p>
+
+    </div>
+
+    <div class="row g-4">
+
+        <!-- Survival -->
+        <div class="col-lg-3 col-md-6">
+
+            <div class="game-card">
+
+                <img src="02_survival_mode_no_text.jpg"
+                alt="Survival Mode">
+
+                <div class="card-body">
+
+                    <span class="badge bg-success">Popular</span>
+
+                    <h4>Survival Mode</h4>
+
+                    <p>
+                        Collect resources, craft tools,
+                        build shelters and survive in the world.
+                    </p>
+
+                    <button class="btn btn-outline-success"
+                    onclick="showMode('Survival Mode',
+                    'In Survival Mode, players collect resources, craft tools, build shelters, manage health and hunger, and explore the Minecraft world.')">
+
+                        Learn More
+                        <i class="bi bi-arrow-right"></i>
+
+                    </button>
+
+                </div>
+            </div>
+
+        </div>
+
+        <!-- Creative -->
+        <div class="col-lg-3 col-md-6">
+
+            <div class="game-card">
+
+                <img src="03_creative_mode_no_text.jpg"
+                alt="Creative Mode">
+
+                <div class="card-body">
+
+                    <span class="badge bg-primary">Build</span>
+
+                    <h4>Creative Mode</h4>
+
+                    <p>
+                        Use unlimited resources and build
+                        amazing structures without limits.
+                    </p>
+
+                    <button class="btn btn-outline-success"
+                    onclick="showMode('Creative Mode',
+                    'Creative Mode gives players access to unlimited building resources, the ability to fly, and freedom to create structures without normal survival challenges.')">
+
+                        Learn More
+                        <i class="bi bi-arrow-right"></i>
+
+                    </button>
+
+                </div>
+            </div>
+
+        </div>
+
+        <!-- Adventure -->
+        <div class="col-lg-3 col-md-6">
+
+            <div class="game-card">
+
+                <img src="07_mountains_biome_no_text.jpg"
+                alt="Adventure Mode">
+
+                <div class="card-body">
+
+                    <span class="badge bg-warning text-dark">Explore</span>
+
+                    <h4>Adventure Mode</h4>
+
+                    <p>
+                        Explore custom maps, discover stories
+                        and complete exciting challenges.
+                    </p>
+
+                    <button class="btn btn-outline-success"
+                    onclick="showMode('Adventure Mode',
+                    'Adventure Mode is designed for exploring custom maps and completing challenges. Players interact with the world according to the map creator’s rules.')">
+
+                        Learn More
+                        <i class="bi bi-arrow-right"></i>
+
+                    </button>
+
+                </div>
+            </div>
+
+        </div>
+
+        <!-- Hardcore -->
+        <div class="col-lg-3 col-md-6">
+
+            <div class="game-card">
+
+                <img src="06_forest_biome_no_text.jpg"
+                alt="Hardcore Mode">
+
+                <div class="card-body">
+
+                    <span class="badge bg-danger">Challenge</span>
+
+                    <h4>Hardcore Mode</h4>
+
+                    <p>
+                        Experience a challenging survival
+                        adventure with locked difficulty.
+                    </p>
+
+                    <button class="btn btn-outline-success"
+                    onclick="showMode('Hardcore Mode',
+                    'Hardcore Mode is a challenging version of Survival Mode with locked Hard difficulty and a single-life rule. It is designed for experienced players.')">
+
+                        Learn More
+                        <i class="bi bi-arrow-right"></i>
+
+                    </button>
+
+                </div>
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+<!-- Gameplay Features -->
+<section class="features-section py-5">
+
+    <div class="container">
+
+        <div class="text-center mb-5">
+
+            <h2 class="section-title">Amazing Game Features</h2>
+
+            <p class="text-secondary">
+                Discover what makes Minecraft special.
+            </p>
+
+        </div>
+
+        <div class="row g-4">
+
+            <div class="col-md-4">
+
+                <div class="feature-box">
+
+                    <i class="bi bi-house-door-fill"></i>
+
+                    <h4>Build Anything</h4>
+
+                    <p>
+                        Create houses, castles, cities and
+                        beautiful structures using blocks.
+                    </p>
+
+                </div>
+
+            </div>
+
+            <div class="col-md-4">
+
+                <div class="feature-box">
+
+                    <i class="bi bi-tree-fill"></i>
+
+                    <h4>Explore Worlds</h4>
+
+                    <p>
+                        Discover forests, mountains,
+                        oceans, caves and different biomes.
+                    </p>
+
+                </div>
+
+            </div>
+
+            <div class="col-md-4">
+
+                <div class="feature-box">
+
+                    <i class="bi bi-tools"></i>
+
+                    <h4>Craft Items</h4>
+
+                    <p>
+                        Collect materials and craft tools,
+                        weapons, armor and useful items.
+                    </p>
+
+                </div>
+
+            </div>
+
+            <div class="col-md-4">
+
+                <div class="feature-box">
+
+                    <i class="bi bi-people-fill"></i>
+
+                    <h4>Play Together</h4>
+
+                    <p>
+                        Join friends and enjoy multiplayer
+                        adventures together.
+                    </p>
+
+                </div>
+
+            </div>
+
+            <div class="col-md-4">
+
+                <div class="feature-box">
+
+                    <i class="bi bi-gem"></i>
+
+                    <h4>Find Resources</h4>
+
+                    <p>
+                        Discover diamonds, iron, gold
+                        and other useful materials.
+                    </p>
+
+                </div>
+
+            </div>
+
+            <div class="col-md-4">
+
+                <div class="feature-box">
+
+                    <i class="bi bi-dragon"></i>
+
+                    <h4>Fight Enemies</h4>
+
+                    <p>
+                        Face different mobs and discover
+                        challenging encounters.
+                    </p>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+<!-- Gameplay Tips -->
+<section class="container my-5">
+
+    <div class="row align-items-center g-4">
+
+        <div class="col-md-6">
+
+            <img src="crafting ideas.jpg"
+            class="img-fluid rounded" alt="Minecraft Adventure">
+
+        </div>
+
+        <div class="col-md-6">
+
+            <h2 class="section-title mb-4">
+                Beginner Gameplay Tips
+            </h2>
+
+            <div class="tip">
+
+                <i class="bi bi-check-circle-fill"></i>
+
+                <span>Collect wood and basic resources.</span>
+
+            </div>
+
+            <div class="tip">
+
+                <i class="bi bi-check-circle-fill"></i>
+
+                <span>Craft basic tools and equipment.</span>
+
+            </div>
+
+            <div class="tip">
+
+                <i class="bi bi-check-circle-fill"></i>
+
+                <span>Build a shelter for your first night.</span>
+
+            </div>
+
+            <div class="tip">
+
+                <i class="bi bi-check-circle-fill"></i>
+
+                <span>Explore different biomes and caves.</span>
+
+            </div>
+
+            <div class="tip">
+
+                <i class="bi bi-check-circle-fill"></i>
+
+                <span>Learn crafting recipes and improve your skills.</span>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+<!-- Call To Action -->
+<section class="join-section text-center py-5">
+
+    <div class="container">
+
+        <h2>Ready For Your Adventure?</h2>
+
+        <p>
+            Explore new worlds, create amazing builds
+            and enjoy your Minecraft journey.
+        </p>
+
+        <a href="character-page.html" class="btn btn-success">
+            Meet The Characters
+            <i class="bi bi-arrow-right"></i>
+        </a>
+
+    </div>
+
+</section>
+
+<!-- Footer -->
+<footer class="text-center py-4">
+
+    <h5>
+        <i class="bi bi-box-fill text-success"></i>
+        MINECRAFT
+    </h5>
+
+    <p>© 2026 Minecraft Website. All Rights Reserved.</p>
+
+    <div class="social-icons">
+
+        <i class="bi bi-facebook"></i>
+        <i class="bi bi-instagram"></i>
+        <i class="bi bi-youtube"></i>
+
+    </div>
+
+</footer>
+
+<!-- Gameplay Modal -->
+<div class="modal fade" id="gameModal" tabindex="-1">
+
+    <div class="modal-dialog modal-dialog-centered">
+
+        <div class="modal-content">
+
+            <div class="modal-header">
+
+                <h5 class="modal-title" id="modeTitle">
+                    Game Mode
+                </h5>
+
+                <button class="btn-close" data-bs-dismiss="modal"></button>
+
+            </div>
+
+            <div class="modal-body" id="modeDescription">
+
+                Game mode information.
+
+            </div>
+
+            <div class="modal-footer">
+
+                <button class="btn btn-success" data-bs-dismiss="modal">
+                    Close
+                </button>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+<!-- Bootstrap CDN -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+<script>
+
+function showMode(title, description) {
+
+    document.getElementById("modeTitle").innerText = title;
+
+    document.getElementById("modeDescription").innerText = description;
+
+    let modal = new bootstrap.Modal(
+        document.getElementById("gameModal")
+    );
+
+    modal.show();
+
+}
+</script>
+
+</body>
+</html>
